@@ -40,7 +40,7 @@ function Field({ label, name, form, setForm, type = 'text' }) {
 }
 
 export default function Inventory() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, isPersonnel } = useAuth();
   const [rows, setRows] = useState([]);
   const [personnel, setPersonnel] = useState([]);
   const [meta, setMeta] = useState({ page: 1, limit: 10, total: 0 });
@@ -91,8 +91,8 @@ export default function Inventory() {
     <>
       <PageHeader
         title="Inventory Records"
-        description="Create, update, search, and filter complete computer inventory records."
-        actions={<button className="btn-primary" onClick={() => open()}><Plus size={16} /> Add Inventory</button>}
+        description="Inventory records can be viewed by all users. Administrators manage all records. Personnel can manage their own assigned inventory."
+        actions={isAdmin || isPersonnel ? <button className="btn-primary" onClick={() => open()}><Plus size={16} /> Add Inventory</button> : null}
       />
 
       <div className="mb-4 grid gap-2 md:grid-cols-[1fr_220px_auto]">
@@ -146,8 +146,14 @@ export default function Inventory() {
             label: 'Actions',
             render: (row) => (
               <div className="flex gap-2">
-                <button className="btn-secondary" onClick={() => open(row)}>Edit</button>
-                {isAdmin && <button className="btn-danger" onClick={() => remove(row)}>Delete</button>}
+                {isAdmin || isPersonnel ? (
+                  <>
+                    <button className="btn-secondary" onClick={() => open(row)}>Edit</button>
+                    <button className="btn-danger" onClick={() => remove(row)}>Delete</button>
+                  </>
+                ) : (
+                  <span className="text-slate-500">Admin only</span>
+                )}
               </div>
             )
           }

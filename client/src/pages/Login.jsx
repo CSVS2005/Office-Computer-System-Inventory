@@ -1,11 +1,11 @@
 import { LockKeyhole } from 'lucide-react';
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../state/AuthContext.jsx';
 
 export default function Login() {
   const { login, user } = useAuth();
-  const [form, setForm] = useState({ username: 'admin', password: 'password' });
+  const [form, setForm] = useState({ username: '', password: '' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -32,8 +32,8 @@ export default function Login() {
             <LockKeyhole size={24} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-ink">Office Inventory Login</h1>
-            <p className="text-sm text-slate-500">Use an admin-created account.</p>
+            <h1 className="text-xl font-bold text-ink">Office Inventory</h1>
+            <p className="text-sm text-slate-500">Sign in to your account</p>
           </div>
         </div>
 
@@ -42,15 +42,28 @@ export default function Login() {
         <div className="space-y-4">
           <div>
             <label>Username</label>
-            <input value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} />
+            <input value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} placeholder="Enter your username" />
           </div>
           <div>
             <label>Password</label>
-            <input type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
+            <input type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} placeholder="Enter your password" />
           </div>
           <button className="btn-primary w-full" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
+        </div>
+
+        <div className="mt-4 text-right text-sm">
+          <Link to="/forgot-password" className="font-semibold text-brand hover:underline">
+            Forgot password?
+          </Link>
+        </div>
+
+        <div className="mt-4 text-center text-sm">
+          Don't have an account?{' '}
+          <Link to="/signup" className="font-semibold text-brand hover:underline">
+            Create one
+          </Link>
         </div>
       </form>
     </div>

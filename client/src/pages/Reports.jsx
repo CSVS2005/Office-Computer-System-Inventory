@@ -48,7 +48,6 @@ export default function Reports() {
           <option value="">All statuses</option>
           {statuses.map((status) => <option key={status}>{status}</option>)}
         </select>
-        <input type="date" value={filters.from} onChange={(e) => setFilters({ ...filters, from: e.target.value })} />
         <input type="date" value={filters.to} onChange={(e) => setFilters({ ...filters, to: e.target.value })} />
         <button className="btn-secondary" onClick={load}><Search size={16} /> Apply</button>
       </div>

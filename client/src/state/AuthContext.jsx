@@ -24,12 +24,32 @@ export function AuthProvider({ children }) {
     setUser(data.user);
   }
 
+  async function signup(full_name, username, email, password) {
+    const data = await api('/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify({ full_name, username, email, password })
+    });
+    setToken(data.token);
+    setUser(data.user);
+  }
+
   function logout() {
     setToken(null);
     setUser(null);
   }
 
-  const value = useMemo(() => ({ user, loading, login, logout, isAdmin: user?.role_name === 'admin' }), [user, loading]);
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+      login,
+      signup,
+      logout,
+      isAdmin: user?.role_name === 'admin',
+      isPersonnel: user?.role_name === 'personnel'
+    }),
+    [user, loading]
+  );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

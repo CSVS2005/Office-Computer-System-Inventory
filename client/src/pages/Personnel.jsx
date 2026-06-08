@@ -47,7 +47,7 @@ export default function Personnel() {
       <PageHeader
         title="Manage Personnel"
         description="Create and maintain personnel records for computer assignments."
-        actions={<button className="btn-primary" onClick={() => open()}><Plus size={16} /> Add Personnel</button>}
+        actions={isAdmin ? <button className="btn-primary" onClick={() => open()}><Plus size={16} /> Add Personnel</button> : null}
       />
       <div className="mb-4 flex gap-2">
         <input placeholder="Search personnel..." value={search} onChange={(event) => setSearch(event.target.value)} />
@@ -59,7 +59,9 @@ export default function Personnel() {
           { key: 'name', label: 'Name', render: (row) => `${row.surname}, ${row.first_name}` },
           { key: 'designation', label: 'Designation' },
           { key: 'assigned_computers', label: 'Computers' },
-          { key: 'actions', label: 'Actions', render: (row) => <button className="btn-secondary" onClick={() => open(row)}>Edit</button> }
+          { key: 'actions', label: 'Actions', render: (row) => (
+              isAdmin ? <button className="btn-secondary" onClick={() => open(row)}>Edit</button> : <span className="text-slate-500">Admin only</span>
+            ) }
         ]}
       />
       {modalOpen && (

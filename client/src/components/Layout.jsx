@@ -18,7 +18,7 @@ const itemClass = ({ isActive }) =>
   }`;
 
 export default function Layout() {
-  const { user, logout, isAdmin } = useAuth();
+  const { user, logout, isAdmin, isPersonnel } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
@@ -32,9 +32,11 @@ export default function Layout() {
       <NavLink to="/" end className={itemClass}>
         <LayoutDashboard size={18} /> Dashboard
       </NavLink>
-      <NavLink to="/personnel" className={itemClass}>
-        <Users size={18} /> Personnel
-      </NavLink>
+      {isAdmin && (
+        <NavLink to="/personnel" className={itemClass}>
+          <Users size={18} /> Personnel
+        </NavLink>
+      )}
       {isAdmin && (
         <NavLink to="/users" className={itemClass}>
           <UserRoundCog size={18} /> Staff Accounts
@@ -46,9 +48,11 @@ export default function Layout() {
       <NavLink to="/monitoring" className={itemClass}>
         <MonitorCog size={18} /> Device Monitoring
       </NavLink>
-      <NavLink to="/reports" className={itemClass}>
-        <Activity size={18} /> Reports
-      </NavLink>
+      {isAdmin && (
+        <NavLink to="/reports" className={itemClass}>
+          <Activity size={18} /> Reports
+        </NavLink>
+      )}
     </>
   );
 
