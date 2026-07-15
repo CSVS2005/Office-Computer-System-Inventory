@@ -1,14 +1,15 @@
 # Office Computer Inventory System
 
-A frontend-only office computer and device inventory management demo.
+A frontend React application with a new optional backend API for MySQL.
 
-The app runs entirely in the browser with React, Vite, and Tailwind CSS. Sample data, login sessions, staff accounts, personnel, and inventory records are saved in `localStorage`, so no backend server or MySQL database is required.
+The app was originally a browser-only demo, but this repository now includes a simple Express backend that can be connected to MySQL/WAMP. The backend exposes the same API endpoints used by the React app.
 
 ## Stack
 
 - Frontend: React, Vite, Tailwind CSS
-- Data: Browser `localStorage`
-- Auth: Local demo login
+- Backend: Express, MySQL (mysql2)
+- Data: Browser `localStorage` demo mode / real MySQL backend
+- Auth: Local demo login or real backend login
 
 ## Project Structure
 
@@ -25,6 +26,12 @@ Install dependencies:
 npm install
 ```
 
+Start the backend API:
+
+```powershell
+npm run dev:server
+```
+
 Start the frontend:
 
 ```powershell
@@ -34,7 +41,7 @@ npm run dev
 Open:
 
 ```text
-http://localhost:5173
+http://localhost:4000
 ```
 
 Default demo accounts:
@@ -46,6 +53,12 @@ Password: password
 Username: staff
 Password: password
 ```
+
+## Backend Setup
+
+1. Create a MySQL database named `inventory_system` or update `DB_NAME` in `backend/.env.example`.
+2. Run the SQL schema in `backend/schema.sql` using phpMyAdmin or the MySQL CLI.
+3. Copy `backend/.env.example` to `backend/.env` and update your MySQL settings, including `DB_PASSWORD`.
 
 ## Notes
 

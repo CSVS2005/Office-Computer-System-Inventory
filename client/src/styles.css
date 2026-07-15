@@ -28,6 +28,106 @@ button {
   @apply transition;
 }
 
+.auth-hnu-bg {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.67), rgba(255, 255, 255, 0.67)),
+    radial-gradient(ellipse at 78% 23%, rgba(58, 86, 59, 0.22) 0 9%, transparent 25%),
+    linear-gradient(110deg, transparent 0 5%, rgba(203, 198, 178, 0.32) 5% 34%, transparent 34% 100%),
+    linear-gradient(88deg, rgba(168, 163, 139, 0.18) 0 50%, transparent 50% 100%),
+    #f4f0e5;
+}
+
+.auth-hnu-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(129, 119, 92, 0.24) 0 1px, transparent 1px 100%),
+    linear-gradient(rgba(129, 119, 92, 0.2) 0 1px, transparent 1px 100%);
+  background-position:
+    left 260px,
+    left 355px;
+  background-size:
+    155px 330px,
+    100% 92px;
+  background-repeat: repeat-x, repeat-y;
+  opacity: 0.42;
+  filter: blur(0.45px);
+}
+
+.auth-hnu-bg::after {
+  content: "";
+  position: absolute;
+  right: -10vw;
+  bottom: -21vh;
+  z-index: -1;
+  width: 122vw;
+  height: 42vh;
+  min-height: 250px;
+  border-top: 13px solid #e8ca66;
+  border-radius: 100% 0 0 0 / 48% 0 0 0;
+  background: radial-gradient(ellipse at 25% 0, #0f6c3d 0%, #06421e 55%, #032f13 100%);
+  box-shadow: 0 -9px 0 rgba(255, 255, 255, 0.72);
+}
+
+.app-hnu-bg {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+    linear-gradient(108deg, transparent 0 35%, rgba(235, 233, 226, 0.65) 35% 49%, transparent 49% 100%),
+    linear-gradient(90deg, rgba(129, 119, 92, 0.13) 0 1px, transparent 1px 100%),
+    linear-gradient(rgba(129, 119, 92, 0.12) 0 1px, transparent 1px 100%),
+    #f6f4ee;
+  background-position:
+    0 0,
+    center top,
+    left top,
+    left top,
+    0 0;
+  background-size:
+    auto,
+    100% 100%,
+    155px 330px,
+    100% 116px,
+    auto;
+}
+
+.app-hnu-bg::after {
+  content: "";
+  position: fixed;
+  right: -8vw;
+  bottom: -18vh;
+  z-index: -1;
+  width: 116vw;
+  height: 34vh;
+  min-height: 210px;
+  border-top: 13px solid #e8ca66;
+  border-radius: 100% 0 0 0 / 46% 0 0 0;
+  background: radial-gradient(ellipse at 24% 0, #0f6c3d 0%, #06421e 56%, #032f13 100%);
+  box-shadow: 0 -9px 0 rgba(255, 255, 255, 0.72);
+}
+
+@media (max-height: 760px) {
+  .auth-hnu-bg {
+    padding-top: 13rem;
+  }
+
+  .auth-hnu-bg::before {
+    background-size:
+      155px 330px,
+      100% 92px;
+    background-position:
+      left 220px,
+      left 300px;
+  }
+}
+
 .btn {
   @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold shadow-sm disabled:cursor-not-allowed disabled:opacity-50;
 }
@@ -42,4 +142,8 @@ button {
 
 .btn-danger {
   @apply btn bg-accent text-white hover:bg-accent/90;
+}
+
+.btn-success {
+  @apply btn bg-emerald-600 text-white hover:bg-emerald-700;
 }

@@ -4,11 +4,21 @@
   "private": true,
   "description": "Office Computer Inventory System frontend-only application",
   "workspaces": [
+    "backend",
     "client"
   ],
   "scripts": {
     "dev": "npm --prefix client run dev",
+    "dev:server": "npm --prefix backend run dev",
     "build": "npm --prefix client run build",
     "preview": "npm --prefix client run preview"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.22.5",
+    "react-draggable": "^4.7.0",
+    "react-rnd": "^10.5.3"
   }
 }

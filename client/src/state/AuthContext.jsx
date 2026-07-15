@@ -38,6 +38,10 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
+  function updateUser(nextUser) {
+    setUser(nextUser);
+  }
+
   const value = useMemo(
     () => ({
       user,
@@ -45,8 +49,9 @@ export function AuthProvider({ children }) {
       login,
       signup,
       logout,
+      updateUser,
       isAdmin: user?.role_name === 'admin',
-      isPersonnel: user?.role_name === 'personnel'
+      isStaff: user?.role_name === 'staff'
     }),
     [user, loading]
   );

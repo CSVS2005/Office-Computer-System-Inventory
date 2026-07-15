@@ -5,7 +5,7 @@ import DeviceMonitoring from './pages/DeviceMonitoring.jsx';
 import Inventory from './pages/Inventory.jsx';
 import Login from './pages/Login.jsx';
 import ForgotPassword from './pages/ForgotPassword.jsx';
-import Personnel from './pages/Personnel.jsx';
+import Profile from './pages/Profile.jsx';
 import Reports from './pages/Reports.jsx';
 import SignUp from './pages/SignUp.jsx';
 import Users from './pages/Users.jsx';
@@ -34,11 +34,6 @@ export default function App() {
         }
       >
         <Route index element={<Dashboard />} />
-        <Route path="personnel" element={
-          <Protected adminOnly>
-            <Personnel />
-          </Protected>
-        } />
         <Route
           path="users"
           element={
@@ -49,6 +44,7 @@ export default function App() {
         />
         <Route path="inventory" element={<Inventory />} />
         <Route path="monitoring" element={<DeviceMonitoring />} />
+        <Route path="profile" element={<Profile />} />
         <Route
           path="reports"
           element={

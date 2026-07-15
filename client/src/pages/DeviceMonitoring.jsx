@@ -4,6 +4,10 @@ import StatusBadge from '../components/StatusBadge.jsx';
 import Table from '../components/Table.jsx';
 import { api } from '../lib/api.js';
 
+function inventoriedByLabel(row) {
+  return [row.inventoried_firstname, row.inventoried_surname].filter(Boolean).join(' ') || row.inventoried_username || 'Unknown';
+}
+
 export default function DeviceMonitoring() {
   const [rows, setRows] = useState([]);
   const [statusRows, setStatusRows] = useState([]);
@@ -23,7 +27,7 @@ export default function DeviceMonitoring() {
 
   return (
     <>
-      <PageHeader title="Device Monitoring" description="Track active, defective, maintenance, replaced, and retired devices." />
+      <PageHeader title="Device Monitoring" description="Track active, defective, maintenance, and retired devices." />
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {statusRows.map((row) => (
           <button
@@ -43,12 +47,10 @@ export default function DeviceMonitoring() {
       <div className="mb-3 flex justify-end">
         <button className="btn-secondary" onClick={() => { setStatus(''); load(''); }}>Show All</button>
       </div>
+
       <Table
         rows={rows}
         columns={[
-          { key: 'surname', label: 'Surname' },
-          { key: 'first_name', label: 'First Name' },
-          { key: 'designation', label: 'Designation' },
           { key: 'brand_model', label: 'Brand/Model' },
           {
             key: 'property_number',
@@ -79,7 +81,7 @@ export default function DeviceMonitoring() {
             render: (row) => <div className="max-w-xs whitespace-normal">{row.installed_software}</div>
           },
           { key: 'inventory_date', label: 'Date of Inventory' },
-          { key: 'inventoried_by', label: 'Inventoried by' }
+          { key: 'inventoried_by', label: 'Inventoried by', render: (row) => inventoriedByLabel(row) }
         ]}
       />
     </>
